@@ -3,8 +3,6 @@ const cors = require("cors");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-// बाद में यहाँ अपना असली फ्रंटएंड URL डालें (या जरूरत के हिसाब से बदलें)
 const FRONTEND_URL = process.env.FRONTEND_URL || "https://kaleidoscopic-paletas-315742.netlify.app/";
 
 app.use(
@@ -56,4 +54,38 @@ app.get("/api/next-line", (req, res) => {
 
   if (indexParam !== undefined && indexParam !== "" && !Number.isNaN(Number(indexParam))) {
     chosenIndex = ((Number(indexParam) % lines.length) + lines.length) % lines.length;
-  } else
+  } else {
+    chosenIndex = currentIndex % lines.length;
+    currentIndex++;
+  }
+
+  const text = lines[chosenIndex];
+  console.log(`[NEXT-LINE] #${chosenIndex + 1} -> ${text}`);
+
+  res.status(200).json({
+    ok: true,
+    index: chosenIndex,
+    number: chosenIndex + 1,
+    total: lines.length,
+    text
+  });
+});
+
+app.use((req, res) => {
+  res.status(404).json({
+    ok: false,
+    error: "इंटरनेट एरर"
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error("[SERVER-ERROR]", err);
+  res.status(500).json({
+    ok: false,
+    error: "इंटरनेट एरर"
+  });
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server listening on port ${PORT} | Frontend URL: ${FRONTEND_URL}`);
+});
