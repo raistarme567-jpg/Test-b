@@ -5,7 +5,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // बाद में यहाँ अपना असली फ्रंटएंड URL डालें (या जरूरत के हिसाब से बदलें)
-const FRONTEND_URL = process.env.FRONTEND_URL || "https://test.frontend.com";
+const FRONTEND_URL = process.env.FRONTEND_URL || "https://kaleidoscopic-paletas-315742.netlify.app/";
 
 app.use(
   cors({
